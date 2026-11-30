@@ -1,9 +1,10 @@
 # SCENA
 
 **TWIN PINKS SCENA** is a stereo processor for VCV Rack. It turns two or three
-related signals into stereo: the axes of TRAEKT and TRAEKT X, OUT and AUX on
-Plaits, ODD and EVEN on Rings, the two halves of a filter bank. A signal on C
-sets the centre; WIDTH spreads what the other inputs add around it.
+related signals into stereo. It was built for the axes of TRAEKT and TRAEKT X,
+but it works just as well with other pairs of outputs: OUT and AUX on Plaits,
+ODD and EVEN on Rings, or two sections of a filter bank. A signal on C sets the
+centre; WIDTH spreads what the other inputs add around it.
 
 ## Ports
 
@@ -35,14 +36,16 @@ The mode follows the cables; there is no switch.
 The signal on C is the centre and goes to both outputs at equal level (−3 dB
 in each channel, the same level as a single signal panned to the centre).
 
-From each side input SCENA subtracts whatever repeats C, at any level and in
-either polarity. Only the remainder spreads, and WIDTH sets how much of it you
-hear. If A carries a copy of C, there is nothing to spread and the sound stays
-in the middle at any WIDTH.
+SCENA subtracts from each side input whatever repeats C, even if it is
+quieter, louder or inverted. Only the remainder spreads, and WIDTH sets how much
+of it you hear. Patch the same oscillator into C and A, and WIDTH has nothing to
+spread: the sound stays in the middle. Now run the signal going to A through
+distortion or a wavefolder. Open WIDTH: the original tone stays in the centre,
+and the character of the processing opens to the sides.
 
-* **One side input (A or B):** the remainder is added to the left and
-  subtracted from the right (mirrored for B). Summed to mono, it cancels out
-  completely and only C remains.
+* **One side input:** with A alone, its remainder is added on the left and
+  subtracted on the right; with B, the other way round. Sum to mono and only C
+  remains.
 * **A and B:** the remainder of A goes to the left, the remainder of B to the
   right.
 * **No side input:** C alone, in the centre.
@@ -56,22 +59,28 @@ in the middle at any WIDTH.
 
 ## Why not plain Mid/Side
 
-Patch the same oscillator into a Mid/Side decoder twice, once as Mid and once as
-Side, and turn the width up: the signal cancels on the right and you hear it entirely on the left. Two
-related signals do the same more gently. What they share adds up on one side and
-cancels on the other, and the image drifts off centre as the width opens. In
-C/S mode SCENA removes the centre from the sides before they reach the outputs,
-so opening WIDTH widens the sound without pulling it to one side.
+When a Mid/Side decoder gets the same signal on both inputs, at full width it
+cancels on the right, and you hear it entirely on the left. Two related signals
+do the same thing more gently: what they share adds up on one side and cancels
+on the other. The skew is smaller, but it stays, and the image moves off centre
+as you open the width. In C/S mode SCENA removes the centre from the sides
+before they reach the outputs, so opening WIDTH widens the sound without
+pulling it to one side.
 
 ## Patch ideas
 
-* **Three axes of TRAEKT.** X to C, Y to A, Z to B. At 0 % you hear X in the
-  centre; opening WIDTH brings in what Y and Z add on each side.
-* **Parallel distortion.** Dry signal to C, distorted copy to A. WIDTH spreads
-  what the distortion added; bypass the distortion and the width disappears.
-* **Reverb and delay.** Dry signal to C, effect return to A. The dry part of the
-  return is removed: the attack stays in the centre, the reflections and tail
-  open to the sides.
+* **Three axes of TRAEKT.** X to C, Y to A, Z to B. At zero WIDTH you hear X in
+  the centre. As you open WIDTH, what Y and Z add appears on each side.
+* **Two outputs.** On modules like Plaits or Rings, choose which output carries
+  the main sound and patch it into C. The other one goes to A and gives the
+  sound its space.
+* **One VCO, two waveforms.** Sine or triangle to C, saw or square from the same
+  VCO to A. Open WIDTH and listen to which harmonics spread to the sides.
+* **Parallel distortion.** Dry to C, distorted copy to A. Open WIDTH, then bypass
+  the distortion: the width disappears, and the sound returns to the centre.
+* **Reverb and delay.** Dry to C, effect return to A. The dry part of the return
+  is removed. The attack stays in the centre, and the reflections and tail open
+  to the sides.
 
 ## Patches and presets
 
