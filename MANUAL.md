@@ -78,7 +78,7 @@ pulling it to one side.
   VCO to A. Open WIDTH and listen to which harmonics spread to the sides.
 * **Parallel distortion.** Dry to C, distorted copy to A. Open WIDTH, then bypass
   the distortion: the width disappears, and the sound returns to the centre.
-* **Reverb and delay.** Dry to C, effect return to A. The dry part of the return
+* **Reverb and delay.** Dry to C, effect return to A, or a stereo return to A and B. The dry part of the return
   is removed. The attack stays in the centre, and the reflections and tail open
   to the sides.
 
