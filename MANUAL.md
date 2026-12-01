@@ -82,6 +82,8 @@ pulling it to one side.
   is removed. The attack stays in the centre, and the reflections and tail open
   to the sides.
 
+* **Polarity check.** Patch two signals into A and B, leave C empty and turn WIDTH to zero to hear them summed to mono. Toggle Ø on one input: the setting that sounds louder is the one where the two signals cancel each other least. Keep it, then open WIDTH.
+
 ## Patches and presets
 
 Rack patches and module presets save WIDTH and the state of both Ø buttons.
