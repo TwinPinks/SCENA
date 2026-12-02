@@ -67,6 +67,26 @@ as you open the width. In C/S mode SCENA removes the centre from the sides
 before they reach the outputs, so opening WIDTH widens the sound without
 pulling it to one side.
 
+SCENA adds no psychoacoustic widening: no delays, no phase shifts, no separate
+EQ for each channel. It works with the difference that already exists between
+your signals. If two inputs are identical, there is nothing to spread.
+
+## Context menu
+
+* **Side HPF.** A high-pass filter on the side signal only: Off, 60, 120, 180,
+  240 or 300 Hz, 24 dB/oct, 120 Hz by default. Low frequencies spread across
+  the channels make the bass unstable, so the filter keeps them out of the
+  sides.
+* **Side HPF lows.** In L/R mode the filter makes the bass mono: below the
+  cutoff the left and right channels carry the same low end, above it the
+  stereo is unchanged. In C/S mode the lows removed by the filter can go back
+  to the centre (default) or be removed. Sent to the centre, the bass stays in
+  the mix and stays mono.
+* **Output compensation.** Opening WIDTH makes the sound louder. This sets how
+  much the output is lowered at full WIDTH: 0, −1.5, −3 or −6 dB, −3 dB by
+  default. The correction follows the WIDTH knob: at zero there is none, at
+  full width the selected amount applies.
+
 ## Patch ideas
 
 * **Three axes of TRAEKT.** X to C, Y to A, Z to B. At zero WIDTH you hear X in
@@ -81,12 +101,16 @@ pulling it to one side.
 * **Reverb and delay.** Dry to C, effect return to A, or a stereo return to A and B. The dry part of the return
   is removed. The attack stays in the centre, and the reflections and tail open
   to the sides.
-
+* **Mono bass for a stereo source.** Patch a stereo signal into A and B, leave C
+  empty, set WIDTH to full, Output compensation to 0 dB, and choose the Side HPF
+  cutoff. The stereo image stays as it was, and everything below the cutoff is
+  mono.
 * **Polarity check.** Patch two signals into A and B, leave C empty and turn WIDTH to zero to hear them summed to mono. Toggle Ø on one input: the setting that sounds louder is the one where the two signals cancel each other least. Keep it, then open WIDTH.
 
 ## Patches and presets
 
-Rack patches and module presets save WIDTH and the state of both Ø buttons.
+Rack patches and module presets save WIDTH, the state of both Ø buttons and the
+context menu settings.
 
 ---
 
